@@ -65,72 +65,72 @@ const movieData = {
         background: 'images/movie5-bg.jpg',
         trailerLink: 'https://www.youtube.com/watch?v=qyRn3rPRw8w&t=10s&ab_channel=JioStudios'  // Baby John Teaser
     },
-    'divine': {
-        title: 'DIVINE',
-        duration: '3h 30m',
-        genre: 'Hip Hop, Concert',
-        language: 'Hindi, English',
-        director: 'N/A',
-        cast: 'DIVINE, MC Altaf, Naezy',
-        rating: '9.5/10',
-        synopsis: 'Experience the electrifying energy of DIVINE\'s live concert featuring his greatest hits and new tracks.',
-        poster: 'images/Divine.jpg',
-        background: 'images/divine-bg.jpg',
-        trailerLink: 'https://www.youtube.com/watch?v=zYhMcFPzHjY'  // DIVINE - Chal Bombay Music Video
-    },
-    'adityagadhvi': {
-        title: 'ADITYA GADHVI',
-        duration: '3h 30m',
-        genre: 'Gujarati, Folk',
-        language: 'Gujarati',
-        director: 'N/A',
-        cast: 'Aditya Gadhvi',
-        rating: '8.5/10',
-        synopsis: 'A mesmerizing evening of Gujarati folk music with the soulful voice of Aditya Gadhvi.',
-        poster: 'images/aditya_gadhvi.jpg',
-        background: 'images/aditya-bg.jpg',
-        trailerLink: 'https://www.youtube.com/watch?v=TcR-_TLuqes'  // Aditya Gadhvi Performance
-    },
-    'kailashkher': {
-        title: 'KAILASH KHER',
-        duration: '3h',
-        genre: 'Sufi, Hindi',
-        language: 'Hindi',
-        director: 'N/A',
-        cast: 'Kailash Kher',
-        rating: '8.7/10',
-        synopsis: 'An enchanting evening of Sufi music with the legendary voice of Kailash Kher.',
-        poster: 'images/kailash_kher.jpg',
-        background: 'images/kailash-bg.jpg',
-        trailerLink: 'https://www.youtube.com/watch?v=C0L5wBnBHrI'  // Kailash Kher Concert
-    },
-    'monalithakur': {
-        title: 'MONALI THAKUR',
-        duration: '2h',
-        genre: 'Bollywood, Retro',
-        language: 'Hindi',
-        director: 'N/A',
-        cast: 'Monali Thakur',
-        rating: '8.3/10',
-        synopsis: 'A nostalgic journey through Bollywood classics with the versatile voice of Monali Thakur.',
-        poster: 'images/monali_thakur.jpg',
-        background: 'images/monali-bg.jpg',
-        trailerLink: 'https://www.youtube.com/watch?v=E1DUXGhJHqE'  // Monali Thakur Performance
-    },
-    'anuvjain': {
-        title: 'ANUV JAIN',
-        duration: '3h',
-        genre: 'Bollywood, Hindi',
-        language: 'Hindi',
-        director: 'N/A',
-        cast: 'Anuv Jain',
-        rating: '8.8/10',
-        synopsis: 'An intimate evening with the soulful voice of Anuv Jain, featuring his greatest hits and new tracks.',
-        poster: 'images/anuv_jain.jpg',
-        background: 'images/anuv-bg.jpg',
-        trailerLink: 'https://www.youtube.com/watch?v=CWH-Xq_CCy0'  // Anuv Jain - Alag Aasmaan
-    }
-};
+//     'divine': {
+//         title: 'DIVINE',
+//         duration: '3h 30m',
+//         genre: 'Hip Hop, Concert',
+//         language: 'Hindi, English',
+//         director: 'N/A',
+//         cast: 'DIVINE, MC Altaf, Naezy',
+//         rating: '9.5/10',
+//         synopsis: 'Experience the electrifying energy of DIVINE\'s live concert featuring his greatest hits and new tracks.',
+//         poster: 'images/Divine.jpg',
+//         background: 'images/divine-bg.jpg',
+//         trailerLink: 'https://www.youtube.com/watch?v=zYhMcFPzHjY'  // DIVINE - Chal Bombay Music Video
+//     },
+//     'adityagadhvi': {
+//         title: 'ADITYA GADHVI',
+//         duration: '3h 30m',
+//         genre: 'Gujarati, Folk',
+//         language: 'Gujarati',
+//         director: 'N/A',
+//         cast: 'Aditya Gadhvi',
+//         rating: '8.5/10',
+//         synopsis: 'A mesmerizing evening of Gujarati folk music with the soulful voice of Aditya Gadhvi.',
+//         poster: 'images/aditya_gadhvi.jpg',
+//         background: 'images/aditya-bg.jpg',
+//         trailerLink: 'https://www.youtube.com/watch?v=TcR-_TLuqes'  // Aditya Gadhvi Performance
+//     },
+//     'kailashkher': {
+//         title: 'KAILASH KHER',
+//         duration: '3h',
+//         genre: 'Sufi, Hindi',
+//         language: 'Hindi',
+//         director: 'N/A',
+//         cast: 'Kailash Kher',
+//         rating: '8.7/10',
+//         synopsis: 'An enchanting evening of Sufi music with the legendary voice of Kailash Kher.',
+//         poster: 'images/kailash_kher.jpg',
+//         background: 'images/kailash-bg.jpg',
+//         trailerLink: 'https://www.youtube.com/watch?v=C0L5wBnBHrI'  // Kailash Kher Concert
+//     },
+//     'monalithakur': {
+//         title: 'MONALI THAKUR',
+//         duration: '2h',
+//         genre: 'Bollywood, Retro',
+//         language: 'Hindi',
+//         director: 'N/A',
+//         cast: 'Monali Thakur',
+//         rating: '8.3/10',
+//         synopsis: 'A nostalgic journey through Bollywood classics with the versatile voice of Monali Thakur.',
+//         poster: 'images/monali_thakur.jpg',
+//         background: 'images/monali-bg.jpg',
+//         trailerLink: 'https://www.youtube.com/watch?v=E1DUXGhJHqE'  // Monali Thakur Performance
+//     },
+//     'anuvjain': {
+//         title: 'ANUV JAIN',
+//         duration: '3h',
+//         genre: 'Bollywood, Hindi',
+//         language: 'Hindi',
+//         director: 'N/A',
+//         cast: 'Anuv Jain',
+//         rating: '8.8/10',
+//         synopsis: 'An intimate evening with the soulful voice of Anuv Jain, featuring his greatest hits and new tracks.',
+//         poster: 'images/anuv_jain.jpg',
+//         background: 'images/anuv-bg.jpg',
+//         trailerLink: 'https://www.youtube.com/watch?v=CWH-Xq_CCy0'  // Anuv Jain - Alag Aasmaan
+//     }
+// };
 
 // Get the movie ID from the URL parameters
 const urlParams = new URLSearchParams(window.location.search);
