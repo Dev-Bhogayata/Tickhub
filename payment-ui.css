@@ -1,0 +1,913 @@
+/* Premium Payment UI - BookMyShow/Razorpay Style */
+
+/* Import Modern Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* CSS Variables - Premium Payment Design */
+:root {
+    /* Dark Theme Colors */
+    --bg-primary: #0f0f0f;
+    --bg-secondary: #1a1a1a;
+    --bg-tertiary: #252525;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --text-muted: #808080;
+    
+    /* Accent Colors */
+    --primary-red: #ff3d3d;
+    --primary-red-hover: #ff6b6b;
+    --primary-red-light: rgba(255, 61, 61, 0.15);
+    --primary-red-glow: rgba(255, 61, 61, 0.3);
+    --success-green: #00d4aa;
+    --success-green-hover: #00b894;
+    --warning-yellow: #ffa500;
+    --warning-yellow-hover: #ff9500;
+    
+    /* Glassmorphism Effects */
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-blur: blur(20px);
+    --glass-glow: rgba(255, 255, 255, 0.05);
+    --glass-3d-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --glass-3d-inset: inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    
+    /* Enhanced Shadows */
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+    --shadow-xl: 0 24px 60px rgba(0, 0, 0, 0.7);
+    --shadow-glow: 0 0 30px var(--primary-red-glow);
+    
+    /* Container & Spacing */
+    --container-max: 1400px;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
+    --spacing-xxl: 64px;
+    
+    /* Button Heights */
+    --btn-height-sm: 40px;
+    --btn-height-md: 48px;
+    --btn-height-lg: 56px;
+    
+    /* Enhanced Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-tertiary) 100%);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 61, 61, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 107, 107, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 61, 61, 0.02) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+    animation: floatParticles 20s ease-in-out infinite;
+}
+
+@keyframes floatParticles {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(120deg); }
+    66% { transform: translateY(20px) rotate(240deg); }
+}
+
+/* Payment Container */
+.payment-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.payment-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+}
+
+.payment-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.payment-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Progress Steps */
+.progress-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--spacing-xxl);
+    gap: var(--spacing-lg);
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-3d-shadow);
+}
+
+.step.completed .step-number {
+    background: var(--success-green);
+    border-color: var(--success-green);
+    color: white;
+    box-shadow: 0 0 20px rgba(0, 212, 170, 0.3);
+}
+
+.step.active .step-number {
+    background: var(--primary-red);
+    border-color: var(--primary-red);
+    color: white;
+    box-shadow: 0 0 20px var(--primary-red-glow);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.step-label {
+    margin-top: var(--spacing-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.step.completed .step-label,
+.step.active .step-label {
+    color: var(--text-primary);
+}
+
+/* Main Payment Layout */
+.payment-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    flex: 1;
+}
+
+/* Booking Summary Card */
+.booking-summary {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-3d-shadow);
+    transition: all var(--transition-normal);
+}
+
+.booking-summary:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.booking-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.movie-thumbnail {
+    width: 80px;
+    height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+}
+
+.booking-info h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.booking-info p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: var(--spacing-xs);
+}
+
+.booking-details {
+    display: grid;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.detail-icon {
+    font-size: 18px;
+    color: var(--primary-red);
+    width: 24px;
+    text-align: center;
+}
+
+.detail-text {
+    flex: 1;
+}
+
+.detail-text strong {
+    color: var(--text-primary);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.detail-text span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Seat Selection */
+.seat-selection {
+    margin-bottom: var(--spacing-xl);
+}
+
+.seat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.seat-chip {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: var(--glass-blur);
+    transition: all var(--transition-normal);
+}
+
+.seat-chip:hover {
+    background: var(--glass-glow);
+    border-color: var(--primary-red);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* Amount Display */
+.amount-display {
+    background: linear-gradient(135deg, rgba(255, 61, 61, 0.1) 0%, rgba(255, 61, 61, 0.05) 100%);
+    border: 2px solid var(--primary-red);
+    border-radius: 16px;
+    padding: var(--spacing-xl);
+    text-align: center;
+    box-shadow: var(--glass-3d-shadow), 0 0 30px var(--primary-red-glow);
+}
+
+.amount-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+.amount-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.amount-currency {
+    font-size: 1.5rem;
+    color: var(--primary-red);
+    font-weight: 700;
+}
+
+/* Payment Section */
+.payment-section {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-3d-shadow);
+}
+
+.payment-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.payment-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Payment Methods */
+.payment-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.payment-method {
+    background: var(--bg-tertiary);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.payment-method::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--primary-red-glow), transparent);
+    transition: left 0.6s var(--transition-normal);
+}
+
+.payment-method:hover::before {
+    left: 100%;
+}
+
+.payment-method:hover {
+    border-color: var(--primary-red);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.payment-method.selected {
+    border-color: var(--primary-red);
+    background: linear-gradient(135deg, rgba(255, 61, 61, 0.1) 0%, rgba(255, 61, 61, 0.05) 100%);
+    box-shadow: var(--shadow-glow);
+}
+
+.payment-icon {
+    font-size: 32px;
+    color: var(--primary-red);
+    margin-bottom: var(--spacing-sm);
+    display: block;
+}
+
+.payment-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.payment-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* UPI Section */
+.upi-section {
+    display: none;
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.upi-section.active {
+    display: block;
+}
+
+.qr-container {
+    background: white;
+    border-radius: 20px;
+    padding: var(--spacing-xl);
+    display: inline-block;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid var(--primary-red);
+    position: relative;
+    overflow: hidden;
+}
+
+.qr-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px solid var(--primary-red);
+    border-radius: 25px;
+    animation: qrGlow 2s ease-in-out infinite;
+}
+
+@keyframes qrGlow {
+    0%, 100% { 
+        box-shadow: 0 0 20px var(--primary-red-glow);
+        border-color: var(--primary-red);
+    }
+    50% { 
+        box-shadow: 0 0 30px var(--primary-red-glow);
+        border-color: var(--primary-red-hover);
+    }
+}
+
+.qr-code {
+    width: 200px;
+    height: 200px;
+    background: #000;
+    border-radius: 8px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.upi-instructions {
+    margin-bottom: var(--spacing-lg);
+}
+
+.upi-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.upi-id {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    backdrop-filter: var(--glass-blur);
+    display: inline-block;
+}
+
+.copy-btn {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    margin-left: var(--spacing-sm);
+    box-shadow: var(--shadow-md);
+}
+
+.copy-btn:hover {
+    background: var(--primary-red-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.payment-status {
+    font-size: 16px;
+    font-weight: 600;
+    padding: var(--spacing-md);
+    border-radius: 12px;
+    margin-bottom: var(--spacing-lg);
+}
+
+.payment-status.waiting {
+    background: var(--warning-yellow);
+    color: var(--bg-primary);
+}
+
+.payment-status.paid {
+    background: var(--success-green);
+    color: white;
+    box-shadow: 0 0 20px var(--success-green);
+}
+
+/* Confirm Button */
+.confirm-btn-container {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+}
+
+.confirm-btn {
+    background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-hover) 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: var(--spacing-lg) var(--spacing-xxl);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    box-shadow: var(--shadow-lg), 0 0 40px var(--primary-red-glow);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.confirm-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s var(--transition-normal);
+}
+
+.confirm-btn:hover::before {
+    left: 100%;
+}
+
+.confirm-btn:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: var(--shadow-xl), 0 0 60px var(--primary-red-glow);
+}
+
+.confirm-btn:active {
+    transform: translateY(-2px) scale(0.95);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .payment-container {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+    
+    .payment-main {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .booking-summary,
+    .payment-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .payment-title {
+        font-size: 1.5rem;
+    }
+    
+    .payment-methods {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+    
+    .confirm-btn {
+        padding: var(--spacing-md) var(--spacing-xl);
+        font-size: 16px;
+    }
+    
+    .progress-steps {
+        gap: var(--spacing-md);
+    }
+    
+    .step-number {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+}
+
+/* Sticky Mobile Button */
+.mobile-confirm-btn {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--glass-border);
+    padding: var(--spacing-md);
+    text-align: center;
+    backdrop-filter: var(--glass-blur);
+    z-index: 1000;
+}
+
+.mobile-confirm-btn .confirm-btn {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .mobile-confirm-btn {
+        display: block;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px var(--primary-red-glow);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px var(--primary-red-glow);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Loading State */
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px;
+    border: 2px solid var(--primary-red);
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    top: var(--spacing-xl);
+    right: var(--spacing-xl);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    color: var(--text-primary);
+    font-weight: 600;
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all var(--transition-normal);
+    z-index: 2000;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.toast.success {
+    border-color: var(--success-green);
+    box-shadow: 0 0 20px var(--success-green);
+}
+
+/* Razorpay Payment Status */
+.payment-status-section {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    backdrop-filter: var(--glass-blur);
+}
+
+.payment-status {
+    font-size: 18px;
+    font-weight: 600;
+    padding: var(--spacing-md);
+    border-radius: 12px;
+    margin-bottom: var(--spacing-lg);
+    display: inline-block;
+}
+
+.payment-status.waiting {
+    background: var(--warning-yellow);
+    color: var(--bg-primary);
+    box-shadow: 0 0 20px var(--warning-yellow);
+}
+
+.payment-status.processing {
+    background: var(--primary-red);
+    color: white;
+    box-shadow: 0 0 20px var(--primary-red-glow);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.payment-status.success {
+    background: var(--success-green);
+    color: white;
+    box-shadow: 0 0 20px var(--success-green);
+}
+
+.payment-status.failed {
+    background: #dc3545;
+    color: white;
+    box-shadow: 0 0 20px rgba(220, 53, 69, 0.4);
+}
+
+/* Razorpay Button Enhancement */
+.razorpay-btn {
+    background: linear-gradient(135deg, #3395ff 0%, #0066ff 100%);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: var(--spacing-lg) var(--spacing-xxl);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    box-shadow: var(--shadow-lg), 0 0 40px rgba(51, 149, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.razorpay-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s var(--transition-normal);
+}
+
+.razorpay-btn:hover::before {
+    left: 100%;
+}
+
+.razorpay-btn:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: var(--shadow-xl), 0 0 60px rgba(51, 149, 255, 0.4);
+}
+
+/* Success Screen */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.success-overlay.show {
+    display: flex;
+}
+
+.success-content {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: var(--spacing-xxl);
+    text-align: center;
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--shadow-xl);
+    animation: successBounce 0.6s var(--transition-bounce);
+}
+
+@keyframes successBounce {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon {
+    font-size: 64px;
+    color: var(--success-green);
+    margin-bottom: var(--spacing-lg);
+    animation: checkmark 0.6s var(--transition-bounce);
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(-45deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.success-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.success-message {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+}

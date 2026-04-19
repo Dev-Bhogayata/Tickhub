@@ -201,4 +201,35 @@ function updateMoviePage() {
 }
 
 // Initialize the page when DOM is loaded
-document.addEventListener('DOMContentLoaded', updateMoviePage); 
+document.addEventListener('DOMContentLoaded', updateMoviePage);
+
+document.addEventListener('DOMContentLoaded', function() {
+    const ticketDetails = JSON.parse(localStorage.getItem('ticketDetails')) || {};
+
+    // Display ticket details
+    document.getElementById('ticketNumber').textContent = `Ticket #: ${ticketDetails.ticketNumber || ''}`;
+    document.getElementById('movieName').textContent = ticketDetails.movieName || '';
+    document.getElementById('theaterName').textContent = ticketDetails.theaterName || '';
+    document.getElementById('showDate').textContent = ticketDetails.showDate || '';
+    document.getElementById('showTime').textContent = ticketDetails.showTime || '';
+
+    // FIX: Get seats and amount from seatDetails if present
+    let seats = '';
+    let amount = '';
+    if (ticketDetails.seatDetails) {
+        seats = Array.isArray(ticketDetails.seatDetails.seats)
+            ? ticketDetails.seatDetails.seats.join(', ')
+            : (ticketDetails.seatDetails.seats || '');
+        amount = '₹' + (ticketDetails.seatDetails.totalAmount || 0);
+    } else {
+        seats = Array.isArray(ticketDetails.seats)
+            ? ticketDetails.seats.join(', ')
+            : (ticketDetails.seats || '');
+        amount = '₹' + (ticketDetails.totalAmount || 0);
+    }
+    document.getElementById('seats').textContent = seats;
+    document.getElementById('amount').textContent = amount;
+
+    document.getElementById('paymentStatus').textContent = ticketDetails.paymentStatus || 'SKIPPED';
+    document.getElementById('bookingDate').textContent = ticketDetails.bookingDate || new Date().toLocaleString();
+}); 

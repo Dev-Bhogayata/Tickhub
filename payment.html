@@ -3,133 +3,164 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payment - TickHub</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f5f5;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .booking-details, .payment-section {
-            margin-bottom: 30px;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        .upi-section {
-            text-align: center;
-            margin: 20px 0;
-        }
-        .qr-code {
-            max-width: 200px;
-            margin: 20px auto;
-        }
-        button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin: 5px;
-        }
-        .primary-btn {
-            background-color: #007bff;
-            color: white;
-        }
-        .secondary-btn {
-            background-color: #6c757d;
-            color: white;
-        }
-        .skip-btn {
-            background-color: #28a745;
-            color: white;
-        }
-        .copy-btn {
-            background-color: #17a2b8;
-            color: white;
-        }
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            margin: 15px 0;
-            padding: 10px;
-            background-color: #f8f9fa;
-            border-radius: 4px;
-            border: 1px solid #e9ecef;
-        }
-        .detail-row span:first-child {
-            font-weight: bold;
-            color: #495057;
-        }
-        .detail-row span:last-child {
-            color: #0056b3;
-        }
-        .booking-details h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e9ecef;
-        }
-    </style>
+    <title>TickHub - Secure Payment</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Premium Payment CSS -->
+    <link rel="stylesheet" href="./payment-ui.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Complete Your Payment</h1>
-        
-        <div class="booking-details">
-            <h2>Booking Details</h2>
-            <div class="detail-row">
-                <span>Movie:</span>
-                <span id="movieName"></span>
+    <div class="payment-container">
+        <!-- Header -->
+        <header class="payment-header">
+            <h1 class="payment-title">Complete Your Booking</h1>
+            <p class="payment-subtitle">Secure payment processing</p>
+        </header>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Select Seats</div>
             </div>
-            <div class="detail-row">
-                <span>Theater:</span>
-                <span id="theaterName"></span>
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div class="step-label">Payment</div>
             </div>
-            <div class="detail-row">
-                <span>Date:</span>
-                <span id="showDate"></span>
-            </div>
-            <div class="detail-row">
-                <span>Time:</span>
-                <span id="showTime"></span>
-            </div>
-            <div class="detail-row">
-                <span>Seats:</span>
-                <span id="selectedSeats"></span>
-            </div>
-            <div class="detail-row">
-                <span>Total Amount:</span>
-                <span id="totalAmount"></span>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-label">Confirmation</div>
             </div>
         </div>
 
-        <div class="payment-section">
-            <h2>UPI Payment</h2>
-            <div class="upi-section">
-                <img src="images/qr-code.jpg" alt="UPI QR Code" class="qr-code">
-                <p>UPI ID: <span id="upiId">tirthbutani8223@oksbi</span></p>
-                <button onclick="copyUpiId()" class="copy-btn">Copy UPI ID</button>
-            </div>
-            
-            <div style="text-align: center; margin-top: 20px;">
-                <input type="text" id="transactionId" placeholder="Enter UPI Transaction ID">
-                <button onclick="verifyPayment()" class="primary-btn">Verify Payment</button>
-            </div>
-        </div>
+        <!-- Main Payment Layout -->
+        <main class="payment-main">
+            <!-- Booking Summary (Left Side) -->
+            <section class="booking-summary">
+                <div class="booking-header">
+                    <img src="images/movie1.jpeg" class="movie-thumbnail" alt="Pushpa-2">
+                    <div class="booking-info">
+                        <h3 id="movieName">Pushpa-2: The Rule</h3>
+                        <p id="theaterName">Cineplex: PVR Cinemas</p>
+                        <p id="showTime">Screen: AUDI 1, Time: 7:30 PM</p>
+                    </div>
+                </div>
 
-        <div style="text-align: center;">
-            <button onclick="skipPayment()" class="skip-btn">Skip Payment & Generate Ticket</button>
+                <div class="booking-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">🎬</div>
+                        <div class="detail-text">
+                            <strong>Movie</strong>
+                            <span>Action, Thriller • 2h 35m</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">📍</div>
+                        <div class="detail-text">
+                            <strong>Theater</strong>
+                            <span id="theaterName">PVR Cinemas, Andheri</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🕒</div>
+                        <div class="detail-text">
+                            <strong>Date & Time</strong>
+                            <span id="showDate">Today, 7:30 PM</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🎟</div>
+                        <div class="detail-text">
+                            <strong>Seats</strong>
+                            <span id="selectedSeats">G12, G13, G14 (Premium)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="seat-selection">
+                    <div class="seat-chips">
+                        <div class="seat-chip" id="seatChip1">G12</div>
+                        <div class="seat-chip" id="seatChip2">G13</div>
+                        <div class="seat-chip" id="seatChip3">G14</div>
+                    </div>
+                </div>
+
+                <div class="amount-display">
+                    <div class="amount-label">Total Amount</div>
+                    <div class="amount-value">
+                        <span class="amount-currency">₹</span><span id="totalAmount">850</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Section (Right Side) -->
+            <section class="payment-section">
+                <div class="payment-header">
+                    <h2 class="payment-title">Choose Payment Method</h2>
+                </div>
+
+                <div class="payment-methods">
+                    <div class="payment-method selected" onclick="selectPayment('razorpay')">
+                        <i class="fas fa-credit-card payment-icon"></i>
+                        <div class="payment-name">Razorpay</div>
+                        <div class="payment-desc">UPI, Cards, Net Banking & More</div>
+                    </div>
+                </div>
+
+                <!-- Payment Status Section -->
+                <div class="payment-status-section" id="paymentStatusSection">
+                    <div class="payment-status waiting">
+                        <i class="fas fa-clock"></i>
+                        Ready to Pay
+                    </div>
+                </div>
+
+                <!-- Confirm Button -->
+                <div class="confirm-btn-container">
+                    <button class="confirm-btn" onclick="initiateRazorpayPayment()">
+                        <i class="fas fa-lock"></i>
+                        Pay Now
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Sticky Button -->
+    <div class="mobile-confirm-btn">
+        <button class="confirm-btn" onclick="confirmPayment()">
+            <i class="fas fa-lock"></i>
+            Confirm Payment
+        </button>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Payment Successful!</h2>
+            <p class="success-message">
+                Your booking has been confirmed. Tickets have been sent to your registered email.
+            </p>
+            <button class="confirm-btn" onclick="viewTickets()">
+                <i class="fas fa-ticket-alt"></i>
+                View Tickets
+            </button>
         </div>
     </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        UPI ID copied to clipboard!
+    </div>
+
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <!-- Premium Payment JavaScript -->
+    <script src="./razorpay-integration.js"></script>
 
     <script>
         // Function to get query parameters from URL
@@ -424,6 +455,25 @@
             navigator.clipboard.writeText(upiId);
             alert('UPI ID copied to clipboard!');
         }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Try to get booking details from localStorage
+            const bookingDetails = JSON.parse(localStorage.getItem('bookingDetails')) || {};
+
+            // Show selected seats
+            const seats = bookingDetails.seats || [];
+            let seatNumbers = '';
+            if (Array.isArray(seats)) {
+                seatNumbers = seats.map(seat => seat.number).join(', ');
+            } else if (typeof seats === 'string') {
+                seatNumbers = seats;
+            }
+
+            document.getElementById('selectedSeats').textContent = seatNumbers || 'No seats selected';
+
+            // Show total amount
+            document.getElementById('totalAmount').textContent = '₹' + (bookingDetails.totalAmount || 0);
+        });
     </script>
 </body>
-</html> 
+</html>

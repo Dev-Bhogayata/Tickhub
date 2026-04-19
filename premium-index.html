@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TickHub - Premium Movie Booking Experience</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Premium 3D CSS -->
+    <link rel="stylesheet" href="./premium-ui.css">
+</head>
+<body>
+
+    <!-- Premium 3D Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle-3d" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Left Section: 3D Logo -->
+            <div class="navbar-left">
+                <div class="brand-logo">
+                    <div class="logo-icon-3d"></div>
+                    <div class="logo-text-3d">TickHub</div>
+                </div>
+            </div>
+            
+            <!-- Center Section: 3D Search Bar -->
+            <div class="navbar-center">
+                <div class="search-container-3d">
+                    <input type="text" class="search-input-3d" placeholder="Search for Movies, Events, Plays, Sports...">
+                    <i class="fas fa-search search-icon-3d"></i>
+                </div>
+            </div>
+            
+            <!-- Right Section: 3D User Controls -->
+            <div class="navbar-right">
+                <a href="#" class="location-3d">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>India</span>
+                </a>
+                <div class="profile-avatar-3d">
+                    <span>T</span>
+                </div>
+                <button class="logout-btn-3d" onclick="handleLogout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Premium 3D Hero Section -->
+    <section class="hero-section-3d">
+        <div class="hero-slider-3d">
+            <div class="hero-slide-3d active">
+                <img src="images/slider1.png" alt="Pushpa-2">
+            </div>
+            <div class="hero-slide-3d">
+                <img src="images/slider2.png" alt="Sky Force">
+            </div>
+            <div class="hero-slide-3d">
+                <img src="images/slider3.png" alt="Concert">
+            </div>
+            <div class="hero-slide-3d">
+                <img src="images/slider4.png" alt="Event">
+            </div>
+            <div class="hero-slide-3d">
+                <img src="images/slider5.png" alt="Sports">
+            </div>
+        </div>
+        
+        <!-- 3D Floating Content Card -->
+        <div class="hero-content-3d">
+            <h1 class="hero-title-3d">Pushpa-2: The Rule</h1>
+            <p class="hero-description-3d">
+                Experience the biggest action blockbuster of the year. 
+                Join Pushpa Raj in his epic journey of power, revenge, and redemption.
+            </p>
+            <div class="hero-actions-3d">
+                <a href="seat-booking.html" class="hero-cta-3d">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Book Now</span>
+                </a>
+                <button class="trailer-btn-3d">
+                    <i class="fas fa-play"></i>
+                    <span>Watch Trailer</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 3D Hero Navigation -->
+        <div class="hero-nav-3d">
+            <button class="hero-dot-3d active" onclick="showSlide(0)"></button>
+            <button class="hero-dot-3d" onclick="showSlide(1)"></button>
+            <button class="hero-dot-3d" onclick="showSlide(2)"></button>
+            <button class="hero-dot-3d" onclick="showSlide(3)"></button>
+            <button class="hero-dot-3d" onclick="showSlide(4)"></button>
+        </div>
+    </section>
+
+    <!-- Recommended Movies Section - 3D Style -->
+    <section class="section-3d">
+        <div class="section-header-3d">
+            <h2 class="section-title-3d">Recommended Movies</h2>
+            <a href="#" class="see-more-3d">
+                <span>See All</span>
+            </a>
+        </div>
+        <div class="movies-section-3d">
+            <div class="movies-row-3d">
+                <div class="movies-grid-3d">
+                    <div class="movie-card-3d">
+                        <img src="images/movie1.jpeg" class="movie-poster-3d" alt="Pushpa-2">
+                        <div class="rating-badge-3d">
+                            <i class="fas fa-star"></i>
+                            <span>93%</span>
+                        </div>
+                        <div class="movie-overlay-3d">
+                            <div class="movie-quick-info-3d">
+                                <h4>Pushpa-2</h4>
+                                <p>Action • Thriller</p>
+                            </div>
+                            <div class="movie-actions-3d">
+                                <button class="play-btn-3d">
+                                    <i class="fas fa-play"></i>
+                                    <span>Trailer</span>
+                                </button>
+                                <a href="seat-booking.html" class="book-btn-3d">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    <span>Book Now</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="movie-details-3d">
+                        <h3>Pushpa-2</h3>
+                        <p>Action • Thriller • 2h 35m</p>
+                    </div>
+                </div>
+                
+                <div class="movie-card-3d">
+                    <img src="images/movie2.jpg" class="movie-poster-3d" alt="Sky Force">
+                    <div class="rating-badge-3d">
+                        <i class="fas fa-star"></i>
+                        <span>92%</span>
+                    </div>
+                    <div class="movie-overlay-3d">
+                        <div class="movie-quick-info-3d">
+                            <h4>Sky Force</h4>
+                            <p>War • Action</p>
+                        </div>
+                        <div class="movie-actions-3d">
+                            <button class="play-btn-3d">
+                                <i class="fas fa-play"></i>
+                                <span>Trailer</span>
+                            </button>
+                            <a href="seat-booking.html" class="book-btn-3d">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="movie-details-3d">
+                        <h3>Sky Force</h3>
+                        <p>War • Action • 2h 15m</p>
+                    </div>
+                </div>
+                
+                <div class="movie-card-3d">
+                    <img src="images/movie3.jpeg" class="movie-poster-3d" alt="Fast X">
+                    <div class="rating-badge-3d">
+                        <i class="fas fa-star"></i>
+                        <span>94%</span>
+                    </div>
+                    <div class="movie-overlay-3d">
+                        <div class="movie-quick-info-3d">
+                            <h4>Fast X</h4>
+                            <p>Action • Adventure</p>
+                        </div>
+                        <div class="movie-actions-3d">
+                            <button class="play-btn-3d">
+                                <i class="fas fa-play"></i>
+                                <span>Trailer</span>
+                            </button>
+                            <a href="seat-booking.html" class="book-btn-3d">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="movie-details-3d">
+                        <h3>Fast X</h3>
+                        <p>Action • Adventure • 2h 21m</p>
+                    </div>
+                </div>
+                
+                <div class="movie-card-3d">
+                    <img src="images/movie4.jpg" class="movie-poster-3d" alt="Yeh Jawaani Hai Deewani">
+                    <div class="rating-badge-3d">
+                        <i class="fas fa-star"></i>
+                        <span>59%</span>
+                    </div>
+                    <div class="movie-overlay-3d">
+                        <div class="movie-quick-info-3d">
+                            <h4>Yeh Jawaani Hai Deewani</h4>
+                            <p>Romance • Drama</p>
+                        </div>
+                        <div class="movie-actions-3d">
+                            <button class="play-btn-3d">
+                                <i class="fas fa-play"></i>
+                                <span>Trailer</span>
+                            </button>
+                            <a href="seat-booking.html" class="book-btn-3d">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="movie-details-3d">
+                        <h3>Yeh Jawaani Hai Deewani</h3>
+                        <p>Romance • Drama • 2h 50m</p>
+                    </div>
+                </div>
+                
+                <div class="movie-card-3d">
+                    <img src="images/movie5.jpeg" class="movie-poster-3d" alt="Baby John">
+                    <div class="rating-badge-3d">
+                        <i class="fas fa-star"></i>
+                        <span>87%</span>
+                    </div>
+                    <div class="movie-overlay-3d">
+                        <div class="movie-quick-info-3d">
+                            <h4>Baby John</h4>
+                            <p>Action • Drama</p>
+                        </div>
+                        <div class="movie-actions-3d">
+                            <button class="play-btn-3d">
+                                <i class="fas fa-play"></i>
+                                <span>Trailer</span>
+                            </button>
+                            <a href="seat-booking.html" class="book-btn-3d">
+                                <i class="fas fa-ticket-alt"></i>
+                                <span>Book Now</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="movie-details-3d">
+                        <h3>Baby John</h3>
+                        <p>Action • Drama • 2h 28m</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Now Section -->
+    <section class="section-3d">
+        <div class="section-header-3d">
+            <h2 class="section-title-3d">Trending Now</h2>
+            <a href="#" class="see-more-3d">
+                <span>See All</span>
+            </a>
+        </div>
+        <div class="movies-section-3d">
+            <div class="movies-row-3d">
+                <div class="movies-grid-3d">
+                    <!-- Add more movie cards here -->
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Events & Concerts Section -->
+    <section class="section-3d">
+        <div class="section-header-3d">
+            <h2 class="section-title-3d">Live Events & Concerts</h2>
+            <a href="#" class="see-more-3d">
+                <span>See All</span>
+            </a>
+        </div>
+        <div class="movies-section-3d">
+            <div class="movies-row-3d">
+                <div class="movies-grid-3d">
+                    <!-- Add event cards here -->
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                    <div class="movie-card-3d skeleton-3d">
+                        <div class="movie-poster-3d"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium JavaScript -->
+    <script src="./premium-script.js"></script>
+    <script>
+        // 3D UI Interactions
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide-3d');
+        const dots = document.querySelectorAll('.hero-dot-3d');
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopSlideShow() {
+            clearInterval(slideInterval);
+        }
+
+        // Auto-advance slider
+        startSlideShow();
+
+        // Pause on hover
+        const heroSection = document.querySelector('.hero-section-3d');
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', stopSlideShow);
+            heroSection.addEventListener('mouseleave', startSlideShow);
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const mobileToggle = document.querySelector('.mobile-menu-toggle-3d');
+            const navbarCenter = document.querySelector('.navbar-center');
+            const navbarRight = document.querySelector('.navbar-right');
+            
+            if (!mobileToggle) return;
+            
+            const isCenterActive = navbarCenter.classList.contains('active');
+            const isRightActive = navbarRight.classList.contains('active');
+            
+            if (isCenterActive || isRightActive) {
+                navbarCenter.classList.remove('active');
+                navbarRight.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            } else {
+                navbarCenter.classList.add('active');
+                mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                const prevSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevSlide);
+                stopSlideShow();
+                startSlideShow();
+            }
+            
+            if (e.key === 'ArrowRight') {
+                const nextSlide = (currentSlide + 1) % slides.length;
+                showSlide(nextSlide);
+                stopSlideShow();
+                startSlideShow();
+            }
+        });
+
+        // Add ripple effects to all buttons
+        document.querySelectorAll('.hero-cta-3d, .trailer-btn-3d, .play-btn-3d, .book-btn-3d, .see-more-3d').forEach(button => {
+            button.classList.add('ripple-3d');
+            
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple-effect-3d');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add click animations
+        document.querySelectorAll('button, .hero-cta-3d, .trailer-btn-3d, .play-btn-3d, .book-btn-3d, .see-more-3d').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp3D 0.8s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections and cards
+        document.querySelectorAll('.section-3d, .movie-card-3d').forEach(element => {
+            element.style.opacity = '0';
+            observer.observe(element);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        console.log('🚀 TickHub Premium 3D UI initialized successfully!');
+    </script>
+</body>
+</html>

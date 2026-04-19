@@ -9,177 +9,34 @@
     <link rel="icon" type="image/x-icon" href="Web_logo.jpg">
 
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500&display=swap">
+    <!-- Modern CSS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
     <!-- For icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"> 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="responsive-style.css">
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Navbar specific styles */
+        /* Override conflicting styles for modern design */
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1c1c1c 100%) !important;
+            font-family: 'Inter', sans-serif !important;
+        }
+        
         .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 2.5%;
-            height: 64px;
-            position: relative;
-            background-color: rgb(51, 53, 69);
+            background: rgba(255, 255, 255, 0.05) !important;
+            backdrop-filter: blur(10px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
         }
-
-        .brand-logo {
-            height: 40px;
-            margin-right: 20px;
-        }
-
-        .input {
-            position: relative;
-            width: 50%;
-            display: flex;
-            align-items: center;
-        }
-
+        
         .input input {
-            width: 100%;
-            height: 40px;
-            padding-left: 40px;
-            border-radius: 4px;
-            border: none;
-            outline: none;
-            background: #ffffff;
-            color: #1c1e21;
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            border-radius: 25px !important;
         }
-
-        .input i {
-            position: absolute;
-            left: 10px;
-            color: #666;
-        }
-
-        .right-container {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .auth-buttons {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-left: 20px;
-        }
-
-        .auth-btn {
-            color: white;
-            padding: 6px 20px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14px;
-            white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 72px;
-            height: 36px;
-            border: 1px solid #e50914;
-            transition: all 0.3s ease;
-        }
-
-        .auth-btn:first-child {
-            background-color: #e50914;
-        }
-
-        .auth-btn:last-child {
-            background-color: transparent;
-            border-color: rgba(255, 255, 255, 0.7);
-        }
-
-        .auth-btn:hover {
-            color: white;
-            text-decoration: none;
-        }
-
-        .auth-btn:first-child:hover {
-            background-color: #b2070f;
-        }
-
-        .auth-btn:last-child:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .location {
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            white-space: nowrap;
-        }
-
-        .location:hover {
-            color: white;
-            text-decoration: none;
-        }
-
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: white;
-        }
-
-        .user-profile.active {
-            display: flex;
-        }
-
-        .username {
-            color: white;
-            font-size: 14px;
-            padding: 6px 12px;
-        }
-
-        .logout-btn {
-            background: none;
-            border: none;
-            color: #ff4757;
-            cursor: pointer;
-            font-size: 14px;
-            padding: 8px 12px;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-
-        .logout-btn:hover {
-            background-color: rgba(255, 71, 87, 0.1);
-        }
-
-        .auth-buttons.hidden {
-            display: none;
-        }
-
-        .book-btn {
-            display: block;
-            width: 90%;
-            margin: 10px auto;
-            padding: 8px 0;
-            background-color: #e50914;
-            color: white;
-            text-align: center;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        }
-
-        .book-btn:hover {
-            background-color: #b2070f;
-            color: white;
-            text-decoration: none;
-        }
-
+        
         .card {
-            position: relative;
-            padding-bottom: 45px;
+            border-radius: 16px !important;
+            overflow: hidden !important;
         }
     </style>
 
@@ -195,136 +52,266 @@
         <div class="content">
 
             <nav class="navbar">
-                <img src="logo.jpg" class="brand-logo" alt="" />
-                <div class='input'>
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input className='search' placeholder='Search for Movies, Events, Plays, Sports, and Activities'></input>
-                </div>
-                <div class="right-container">
-                    <a href="#" class="location">India</a>
-                    <div class="user-profile">
-                        <span class="username">tirth</span>
-                        <button class="logout-btn" onclick="handleLogout()">Logout</button>
+                <div class="navbar-content">
+                    <!-- Mobile Menu Toggle -->
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <!-- Left Section: Logo -->
+                    <div class="navbar-left">
+                        <div class="brand-logo">
+                            <span class="logo-icon"></span>
+                            <span class="logo-text">TickHub</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Center Section: Search Bar -->
+                    <div class="navbar-center">
+                        <div class="search-container">
+                            <input type="text" class="search-input" placeholder="Search for Movies, Events, Plays, Sports, and Activities">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Section: User Controls -->
+                    <div class="navbar-right">
+                        <a href="#" class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>India</span>
+                        </a>
+                        <div class="username">
+                            <i class="fas fa-user"></i>
+                            <span>tirth</span>
+                        </div>
+                        <button class="logout-btn" onclick="handleLogout()" title="Logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </button>
                     </div>
                 </div>
-            </nav>
+            </nav>"
 
        
 
-            <!-- For slide effect -->
-            <div class="slider">
-                <div class="slides">
-                    <!-- Radio buttons for navigation -->
-                    <input type="radio" name="radio-btn" id="slide1" checked>
-                    <input type="radio" name="radio-btn" id="slide2">
-                    <input type="radio" name="radio-btn" id="slide3">
-                    <input type="radio" name="radio-btn" id="slide4">
-        
-                    <!-- Slide Images -->
-                    <div class="slide first">
-                        <img src="images/slider1.png" alt="Movie 1">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-slider">
+                    <div class="hero-slide active">
+                        <img src="images/slider1.png" alt="Pushpa-2">
+                        <div class="hero-overlay">
+                            <div class="hero-content">
+                                <h1 class="hero-title">Pushpa-2: The Rule</h1>
+                                <p class="hero-description">Experience the biggest action thriller of the year. Book your tickets now for an unforgettable cinematic journey.</p>
+                                <a href="seat-booking.html" class="hero-cta">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    Book Tickets
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="slide">
-                        <img src="images/slide2.jpg" alt="Movie 2">
+                    <div class="hero-slide">
+                        <img src="images/slide2.jpg" alt="Sky Force">
+                        <div class="hero-overlay">
+                            <div class="hero-content">
+                                <h1 class="hero-title">Sky Force</h1>
+                                <p class="hero-description">An epic aerial action film that takes you to the edge of your seat. Witness the ultimate sky battle.</p>
+                                <a href="seat-booking.html" class="hero-cta">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    Book Tickets
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="slide">
-                        <img src="images/slider3.jpg" alt="Movie 3">
+                    <div class="hero-slide">
+                        <img src="images/slider3.jpg" alt="Fast X">
+                        <div class="hero-overlay">
+                            <div class="hero-content">
+                                <h1 class="hero-title">Fast X</h1>
+                                <p class="hero-description">The family is back for their most dangerous mission yet. Fasten your seatbelts for the ride of a lifetime.</p>
+                                <a href="seat-booking.html" class="hero-cta">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    Book Tickets
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="slide">
-                        <img src="images/slider4.jpg" alt="Movie 4">
-                    </div>
-        
-                    <!-- Navigation Auto Slide -->
-                    <div class="nav-auto">
-                        <div class="auto-btn1"></div>
-                        <div class="auto-btn2"></div>
-                        <div class="auto-btn3"></div>
-                        <div class="auto-btn4"></div>
+                    <div class="hero-slide">
+                        <img src="images/slider4.jpg" alt="Yeh Jawaani Hai Deewani">
+                        <div class="hero-overlay">
+                            <div class="hero-content">
+                                <h1 class="hero-title">Yeh Jawaani Hai Deewani</h1>
+                                <p class="hero-description">Celebrate life, love, and friendship in this timeless romantic comedy that will touch your heart.</p>
+                                <a href="seat-booking.html" class="hero-cta">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    Book Tickets
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-        
-                <!-- Manual Navigation -->
-                <div class="nav-manual">
-                    <label for="slide1" class="manual-btn1" id="1"></label>
-                    <label for="slide2" class="manual-btn2" id="2"></label>
-                    <label for="slide3" class="manual-btn3" id="3"></label>
-                    <label for="slide4" class="manual-btn4" id="4"></label>
+                
+                <!-- Hero Navigation -->
+                <div class="hero-nav">
+                    <button class="hero-dot active" onclick="showSlide(0)"></button>
+                    <button class="hero-dot" onclick="showSlide(1)"></button>
+                    <button class="hero-dot" onclick="showSlide(2)"></button>
+                    <button class="hero-dot" onclick="showSlide(3)"></button>
+                    <button class="hero-dot" onclick="showSlide(4)"></button>
                 </div>
-        
-            </div>
+            </section>
 
  
-            <h1 class="title">Recommended Movies</h1>
-            <div class="movies-list">
-                <div class="card-container">
-
-                    <div class="movie">
-                        <div class="card">
-                            <a href="movie.html?id=pushpa2"><img src="images/movie1.jpeg" class="card-img" alt=""> </a>
-                            <div class="card-body">
-                                <i class="fa-solid fa-heart"></i>
-                                <p>93% &ThinSpace; 92.8K votes</p>
-                            </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
-                        </div>
-                        <h3>Pushpa-2</h3>
-                        <p class="detail">Drama/Thriller</p>
-                    </div>
-
-                    <div class="movie">
-                        <div class="card">
-                            <a href="movie.html?id=skyforce"><img src="images/movie2.jpg" class="card-img" alt=""> </a>
-                            <div class="card-body">
-                                <i class="fa-solid fa-heart"></i>
-                                <p>92% &ThinSpace; 16K votes</p>
-                            </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
-                        </div>
-                        <h3>Sky Force</h3>
-                        <p class="detail">Action/War film/Aerial actioner</p>
-                    </div>
-
-                    <div class="movie">
-                        <div class="card">
-                            <a href="movie.html?id=fastx"><img src="images/movie3.jpeg" class="card-img" alt=""> </a>
-                            <div class="card-body">
-                                <i class="fa-solid fa-heart"></i>
-                                <p>94% &ThinSpace; 14K votes</p>
-                            </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
-                        </div>
-                        <h3>Fast X</h3>
-                        <p class="detail">action/adventure/crime</p>
-                    </div>
-
-                    <div class="movie">
-                        <div class="card">
-                            <a href="movie.html?id=yjhd"><img src="images/movie4.jpg" class="card-img" alt=""> </a>
-                            <div class="card-body">
-                                <i class="fa-solid fa-heart"></i>
-                                <p>59% &ThinSpace; 74K votes</p>
-                            </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
-                        </div>
-                        <h3>Yee Jawani Hain Deewani</h3>
-                        <p class="detail">Romantic comedy/drama</p>
-                    </div>
-
-                    <div class="movie">
-                        <div class="card">
-                            <a href="movie.html?id=babyjohn"><img src="images/movie5.jpeg" class="card-img" alt=""> </a>
-                            <div class="card-body">
-                                <i class="fa-solid fa-heart"></i>
-                                <p>87% &ThinSpace; 34K votes</p>
-                            </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
-                        </div>
-                        <h3>Baby John</h3>
-                        <p class="detail">Action/Drama</p>
-                    </div>
-
+            <!-- Recommended Movies Section - Netflix Style -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Recommended Movies</h2>
+                    <a href="#" class="see-more">See All</a>
                 </div>
-            </div>
+                <div class="movies-section">
+                    <div class="movies-row">
+                        <div class="movies-scroll-container">
+                            <div class="movies-grid">
+                                <div class="movie-item">
+                                    <img src="images/movie1.jpeg" class="movie-poster" alt="Pushpa-2">
+                                    <div class="movie-info">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <p>93% • 92.8K</p>
+                                    </div>
+                                    <div class="movie-overlay">
+                                        <div class="movie-quick-info">
+                                            <h4>Pushpa-2</h4>
+                                            <p>Drama/Thriller</p>
+                                        </div>
+                                        <div class="movie-actions">
+                                            <button class="play-btn">
+                                                <i class="fas fa-play"></i>
+                                                <span>Trailer</span>
+                                            </button>
+                                            <a href="seat-booking.html" class="book-now-btn">
+                                                <i class="fas fa-ticket-alt"></i>
+                                                <span>Book Now</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="movie-details">
+                                        <h3>Pushpa-2</h3>
+                                        <p>Drama/Thriller</p>
+                                    </div>
+                                </div>
+                                <div class="movie-item">
+                                    <img src="images/movie2.jpg" class="movie-poster" alt="Sky Force">
+                                    <div class="movie-info">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <p>92% • 16K</p>
+                                    </div>
+                                    <div class="movie-overlay">
+                                        <div class="movie-quick-info">
+                                            <h4>Sky Force</h4>
+                                            <p>Action/War/Aerial</p>
+                                        </div>
+                                        <div class="movie-actions">
+                                            <button class="play-btn">
+                                                <i class="fas fa-play"></i>
+                                                <span>Trailer</span>
+                                            </button>
+                                            <a href="seat-booking.html" class="book-now-btn">
+                                                <i class="fas fa-ticket-alt"></i>
+                                                <span>Book Now</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="movie-details">
+                                        <h3>Sky Force</h3>
+                                        <p>Action/War/Aerial</p>
+                                    </div>
+                                </div>
+                                <div class="movie-item">
+                                    <img src="images/movie3.jpeg" class="movie-poster" alt="Fast X">
+                                    <div class="movie-info">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <p>94% • 14K</p>
+                                    </div>
+                                    <div class="movie-overlay">
+                                        <div class="movie-quick-info">
+                                            <h4>Fast X</h4>
+                                            <p>Action/Adventure/Crime</p>
+                                        </div>
+                                        <div class="movie-actions">
+                                            <button class="play-btn">
+                                                <i class="fas fa-play"></i>
+                                                <span>Trailer</span>
+                                            </button>
+                                            <a href="seat-booking.html" class="book-now-btn">
+                                                <i class="fas fa-ticket-alt"></i>
+                                                <span>Book Now</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="movie-details">
+                                        <h3>Fast X</h3>
+                                        <p>Action/Adventure/Crime</p>
+                                    </div>
+                                </div>
+                                <div class="movie-item">
+                                    <img src="images/movie4.jpg" class="movie-poster" alt="Yeh Jawaani Hai Deewani">
+                                    <div class="movie-info">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <p>59% • 74K</p>
+                                    </div>
+                                    <div class="movie-overlay">
+                                        <div class="movie-quick-info">
+                                            <h4>Yeh Jawaani Hai Deewani</h4>
+                                            <p>Romantic Comedy/Drama</p>
+                                        </div>
+                                        <div class="movie-actions">
+                                            <button class="play-btn">
+                                                <i class="fas fa-play"></i>
+                                                <span>Trailer</span>
+                                            </button>
+                                            <a href="seat-booking.html" class="book-now-btn">
+                                                <i class="fas fa-ticket-alt"></i>
+                                                <span>Book Now</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="movie-details">
+                                        <h3>Yeh Jawaani Hai Deewani</h3>
+                                        <p>Romantic Comedy/Drama</p>
+                                    </div>
+                                </div>
+                                <div class="movie-item">
+                                    <img src="images/movie5.jpeg" class="movie-poster" alt="Baby John">
+                                    <div class="movie-info">
+                                        <i class="fa-solid fa-heart"></i>
+                                        <p>87% • 34K</p>
+                                    </div>
+                                    <div class="movie-overlay">
+                                        <div class="movie-quick-info">
+                                            <h4>Baby John</h4>
+                                            <p>Action/Drama</p>
+                                        </div>
+                                        <div class="movie-actions">
+                                            <button class="play-btn">
+                                                <i class="fas fa-play"></i>
+                                                <span>Trailer</span>
+                                            </button>
+                                            <a href="seat-booking.html" class="book-now-btn">
+                                                <i class="fas fa-ticket-alt"></i>
+                                                <span>Book Now</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="movie-details">
+                                        <h3>Baby John</h3>
+                                        <p>Action/Drama</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>"
 
             <!-- banner -->
             <section class="banner">
@@ -333,83 +320,86 @@
                 </div>
             </section>
 
-            <h1 class="title-enter">The Best of Entertainment</h1>
+            <!-- Live Events Section -->
+            <div class="section-header">
+                <h2 class="section-title">Live Events & Concerts</h2>
+                <a href="#" class="see-more">See All →</a>
+            </div>
             <div class="movies-list">
                 <div class="card-container">
                     <div class="movie">
                         <div class="card">
-                            <a href="movie.html?id=divine"><img src="images/Divine.jpg" class="card-img" alt=""> </a>
+                            <img src="images/Divine.jpg" class="card-img" alt="DIVINE">
+                            <div class="card-overlay">
+                                <a href="concert-booking.html" class="book-now-btn">Book Now</a>
+                            </div>
                             <div class="card-body">
                                 <i class="fa-solid fa-heart"></i>
-                                <p>95% &ThinSpace; 18.5K votes</p>
+                                <p>95% • 18.5K votes</p>
                             </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
                         </div>
                         <h3>DIVINE</h3>
-                        <p class="detail">Hip Hop | 3hrs 30mins 
-                            <p> 10-March-25 at 5:00 PM</p>    
-                        </p>
-                            
+                        <p class="detail">Hip Hop • 3hrs 30mins • 10-March-25 at 5:00 PM</p>
                     </div>
 
                     <div class="movie">
                         <div class="card">
-                            <a href="movie.html?id=adityagadhvi"><img src="images/aditya_gadhvi.jpg" class="card-img" alt=""> </a>
+                            <img src="images/aditya_gadhvi.jpg" class="card-img" alt="ADITYA GADHVI">
+                            <div class="card-overlay">
+                                <a href="concert-booking.html" class="book-now-btn">Book Now</a>
+                            </div>
                             <div class="card-body">
                                 <i class="fa-solid fa-heart"></i>
-                                <p>85% &ThinSpace; 22.7K votes</p>
+                                <p>85% • 22.7K votes</p>
                             </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
                         </div>
-                        <h3>ADITYA GADHVI </h3>
-                        <p class="detail">Gujarati  | 10yrs + | 3hrs 30mins
-                            <p> 22-March-25 at 5:00 PM</p>
-                        </p>
+                        <h3>ADITYA GADHVI</h3>
+                        <p class="detail">Gujarati • 10yrs+ • 3hrs 30mins • 22-March-25 at 5:00 PM</p>
                     </div>
 
                     <div class="movie">
                         <div class="card">
-                            <a href="movie.html?id=kailashkher"><img src="images/kailash_kher.jpg" class="card-img" alt=""> </a>
+                            <img src="images/kailash_kher.jpg" class="card-img" alt="KAILASH KHER">
+                            <div class="card-overlay">
+                                <a href="concert-booking.html" class="book-now-btn">Book Now</a>
+                            </div>
                             <div class="card-body">
                                 <i class="fa-solid fa-heart"></i>
-                                <p>64% &ThinSpace; 1800 votes</p>
+                                <p>64% • 1.8K votes</p>
                             </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
                         </div>
                         <h3>KAILASH KHER</h3>
-                        <p class="detail">Sufi | Hindi | 3hrs
-                            <p> 1-March-25 at 7:00 PM</p>
-                        </p>
+                        <p class="detail">Sufi • Hindi • 3hrs • 1-March-25 at 7:00 PM</p>
                     </div>
 
                     <div class="movie">
                         <div class="card">
-                            <a href="movie.html?id=monalithakur"><img src="images/monali_thakur.jpg" class="card-img" alt=""> </a>
+                            <img src="images/monali_thakur.jpg" class="card-img" alt="MONALI THAKUR">
+                            <div class="card-overlay">
+                                <a href="concert-booking.html" class="book-now-btn">Book Now</a>
+                            </div>
                             <div class="card-body">
                                 <i class="fa-solid fa-heart"></i>
-                                <p>59% &ThinSpace; 58K votes</p>
+                                <p>59% • 58K votes</p>
                             </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
                         </div>
                         <h3>MONALI THAKUR</h3>
-                        <p class="detail">Bollywood, Retro | Hindi | 2hrs
-                            <p>08-March-25 at 7:00 PM</p>
-                        </p>
+                        <p class="detail">Bollywood Retro • Hindi • 2hrs • 08-March-25 at 7:00 PM</p>
                     </div>
 
                     <div class="movie">
                         <div class="card">
-                            <a href="movie.html?id=anuvjain"><img src="images/anuv_jain.jpg" class="card-img" alt=""> </a>
+                            <img src="images/anuv_jain.jpg" class="card-img" alt="ANUV JAIN">
+                            <div class="card-overlay">
+                                <a href="concert-booking.html" class="book-now-btn">Book Now</a>
+                            </div>
                             <div class="card-body">
                                 <i class="fa-solid fa-heart"></i>
-                                <p>87% &ThinSpace; 34K votes</p>
+                                <p>87% • 34K votes</p>
                             </div>
-                            <a href="seat-booking.html" class="book-btn">Book Tickets</a>
                         </div>
                         <h3>ANUV JAIN</h3>
-                        <p class="detail">Bollywood | Hindi | 3hrs
-                            <p>15-March-25 at 5:00 PM</p>
-                        </p>
+                        <p class="detail">Bollywood • Hindi • 3hrs • 15-March-25 at 5:00 PM</p>
                     </div>
 
                     
@@ -447,6 +437,7 @@
     </div>
     <!-- End wrapper -->
 
+    <script src="./premium-script.js"></script>
     <script src="./script.js"></script>
     <script>
     function checkAuthStatus() {
@@ -458,7 +449,11 @@
         if (token && userId) {
             // User is logged in
             userProfile.style.display = 'flex';
-            username.textContent = localStorage.getItem('userName') || 'User';
+            let userName = localStorage.getItem('userName');
+            if (!userName || userName === 'undefined') {
+                userName = 'User';
+            }
+            username.textContent = userName;
         } else {
             // User is not logged in
             window.location.href = 'auth.html'; // Redirect to login page

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TickHub - Secure Payment</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Refined Payment CSS -->
+    <link rel="stylesheet" href="./refined-payment.css">
+    
+    <style>
+        /* Additional working styles */
+        .payment-method {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .payment-method.selected {
+            border-color: var(--primary-red);
+            background: linear-gradient(135deg, rgba(255, 61, 61, 0.1) 0%, rgba(255, 61, 61, 0.05) 100%);
+            box-shadow: 0 0 30px var(--primary-red-glow);
+            transform: translateY(-2px) scale(1.05);
+        }
+        
+        .primary-cta:active:not(:disabled) {
+            transform: translateY(-2px) scale(0.98);
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: errorSlideIn 0.5s ease;
+        }
+        
+        @keyframes errorSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <!-- Header -->
+        <header class="payment-header">
+            <h1 class="payment-title">Complete Your Booking</h1>
+            <p class="payment-subtitle">Secure payment processing</p>
+        </header>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Select Seats</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div class="step-label">Payment</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+        <!-- Main Payment Layout -->
+        <main class="payment-main">
+            <!-- Booking Summary (Left Side) -->
+            <section class="booking-summary">
+                <div class="booking-header">
+                    <img src="images/movie1.jpeg" class="movie-thumbnail" alt="Pushpa-2">
+                    <div class="booking-info">
+                        <h3 id="movieName">Pushpa-2: The Rule</h3>
+                        <p id="theaterInfo">PVR Cinemas, Screen AUDI 1</p>
+                        <p id="showTime">Today, 7:30 PM</p>
+                    </div>
+                </div>
+
+                <div class="booking-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">🎬</div>
+                        <div class="detail-text">
+                            <strong>Movie</strong>
+                            <span>Action, Thriller • 2h 35m</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">📍</div>
+                        <div class="detail-text">
+                            <strong>Theater</strong>
+                            <span id="theaterName">PVR Cinemas, Andheri</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🕒</div>
+                        <div class="detail-text">
+                            <strong>Date & Time</strong>
+                            <span id="bookingDateTime">Today, 7:30 PM</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🎟</div>
+                        <div class="detail-text">
+                            <strong>Seats</strong>
+                            <span id="selectedSeats">G12, G13, G14 (Premium)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="seat-selection">
+                    <div class="seat-chips">
+                        <div class="seat-chip" id="seatChip1">G12</div>
+                        <div class="seat-chip" id="seatChip2">G13</div>
+                        <div class="seat-chip" id="seatChip3">G14</div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Price Breakdown -->
+                <div class="price-breakdown">
+                    <h3 class="breakdown-title">Price Details</h3>
+                    <div class="breakdown-items">
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Ticket Price</span>
+                            <span class="breakdown-value">₹300</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Convenience Fee</span>
+                            <span class="breakdown-value">₹80</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">GST</span>
+                            <span class="breakdown-value">₹20</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span class="breakdown-label">Total</span>
+                            <span class="breakdown-value">₹400</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Section (Right Side) -->
+            <section class="payment-section">
+                <div class="payment-header">
+                    <h2 class="payment-title">Choose Payment Method</h2>
+                </div>
+
+                <div class="payment-methods">
+                    <div class="payment-method" id="razorpay-method" onclick="selectPaymentMethod('razorpay')">
+                        <i class="fas fa-credit-card payment-icon"></i>
+                        <div class="payment-name">Razorpay</div>
+                        <div class="payment-desc">UPI, Cards, Net Banking & More</div>
+                    </div>
+                </div>
+
+                <!-- Primary CTA Button -->
+                <button class="primary-cta" id="payBtn" disabled onclick="processPayment()">
+                    <i class="fas fa-lock"></i>
+                    <span id="payBtnText">Select Payment Method</span>
+                </button>
+
+                <!-- Trust Indicators -->
+                <div class="trust-section">
+                    <div class="trust-items">
+                        <div class="trust-item">
+                            <i class="fas fa-shield-alt trust-icon"></i>
+                            <span>🔒 100% Secure Payments</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-lock trust-icon"></i>
+                            <span>SSL Encrypted</span>
+                        </div>
+                    </div>
+                    <div class="payment-logos">
+                        <div class="payment-logo">Powered by Razorpay</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Sticky Button -->
+    <div class="mobile-sticky-cta">
+        <button class="primary-cta" id="mobilePayBtn" disabled onclick="processPayment()">
+            <i class="fas fa-lock"></i>
+            <span id="mobilePayBtnText">Select Payment Method</span>
+        </button>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Booking Confirmed 🎉</h2>
+            
+            <div class="success-details">
+                <div class="success-detail-item">
+                    <span class="success-detail-label">Movie</span>
+                    <span class="success-detail-value" id="successMovie">Pushpa-2: The Rule</span>
+                </div>
+                <div class="success-detail-item">
+                    <span class="success-detail-label">Seats</span>
+                    <span class="success-detail-value" id="successSeats">G12, G13, G14</span>
+                </div>
+                <div class="success-detail-item">
+                    <span class="success-detail-label">Time</span>
+                    <span class="success-detail-value" id="successTime">Today, 7:30 PM</span>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <button class="success-btn" onclick="downloadTicket()">
+                    <i class="fas fa-download"></i>
+                    Download Ticket
+                </button>
+                <button class="success-btn secondary" onclick="goToHome()">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Message (Hidden by default) -->
+    <div class="error-message" id="errorMessage">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span id="errorText">Please select a payment method</span>
+        <button class="retry-btn" onclick="retryPayment()">
+            <i class="fas fa-redo"></i>
+            Try Again
+        </button>
+    </div>
+
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <!-- Working Payment JavaScript -->
+    <script>
+        // Global Variables
+        let selectedPaymentMethod = null;
+        let currentAmount = 400;
+        let isProcessing = false;
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePaymentPage();
+            addRippleEffects();
+            addHoverEffects();
+        });
+
+        // Initialize Payment Page
+        function initializePaymentPage() {
+            // Get booking details from URL parameters or localStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            const movieName = urlParams.get('movieName') || localStorage.getItem('movieName') || 'Pushpa-2: The Rule';
+            const theaterName = urlParams.get('theaterName') || localStorage.getItem('theaterName') || 'PVR Cinemas, Andheri';
+            const showTime = urlParams.get('showTime') || localStorage.getItem('showTime') || 'Today, 7:30 PM';
+            const seats = urlParams.get('seats') || localStorage.getItem('seats') || 'G12, G13, G14';
+            const amount = urlParams.get('amount') || localStorage.getItem('amount') || '400';
+
+            currentAmount = parseInt(amount);
+
+            // Update UI with booking details
+            updateBookingDetails(movieName, theaterName, showTime, seats, amount);
+            
+            console.log('💳 Working payment page initialized:', {
+                movieName, theaterName, showTime, seats, amount
+            });
+        }
+
+        // Update Booking Details UI
+        function updateBookingDetails(movieName, theaterName, showTime, seats, amount) {
+            // Update all elements safely
+            const elements = {
+                movieName: document.getElementById('movieName'),
+                theaterInfo: document.getElementById('theaterInfo'),
+                showTime: document.getElementById('showTime'),
+                theaterName: document.getElementById('theaterName'),
+                bookingDateTime: document.getElementById('bookingDateTime'),
+                selectedSeats: document.getElementById('selectedSeats'),
+                successMovie: document.getElementById('successMovie'),
+                successSeats: document.getElementById('successSeats'),
+                successTime: document.getElementById('successTime')
+            };
+
+            if (elements.movieName) elements.movieName.textContent = movieName;
+            if (elements.theaterInfo) elements.theaterInfo.textContent = `${theaterName.split(',')[0]}, Screen AUDI 1`;
+            if (elements.showTime) elements.showTime.textContent = showTime;
+            if (elements.theaterName) elements.theaterName.textContent = theaterName;
+            if (elements.bookingDateTime) elements.bookingDateTime.textContent = showTime;
+            if (elements.selectedSeats) elements.selectedSeats.textContent = `${seats} (Premium)`;
+            
+            if (elements.successMovie) elements.successMovie.textContent = movieName;
+            if (elements.successSeats) elements.successSeats.textContent = seats;
+            if (elements.successTime) elements.successTime.textContent = showTime;
+
+            // Update seat chips
+            const seatList = seats.split(',').map(s => s.trim());
+            const seatChip1 = document.getElementById('seatChip1');
+            const seatChip2 = document.getElementById('seatChip2');
+            const seatChip3 = document.getElementById('seatChip3');
+
+            if (seatChip1 && seatList[0]) seatChip1.textContent = seatList[0];
+            if (seatChip2 && seatList[1]) seatChip2.textContent = seatList[1];
+            if (seatChip3 && seatList[2]) seatChip3.textContent = seatList[2];
+        }
+
+        // Select Payment Method
+        function selectPaymentMethod(method) {
+            console.log('Selecting payment method:', method);
+            
+            // Remove selected class from all methods
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Add selected class to chosen method
+            const selectedMethodElement = document.getElementById(`${method}-method`);
+            if (selectedMethodElement) {
+                selectedMethodElement.classList.add('selected');
+            }
+
+            selectedPaymentMethod = method;
+            
+            // Enable pay button with dynamic text
+            enablePayButton();
+            
+            // Hide any error messages
+            hideError();
+            
+            console.log('Payment method selected:', method);
+        }
+
+        // Enable Pay Button
+        function enablePayButton() {
+            const payBtn = document.getElementById('payBtn');
+            const mobilePayBtn = document.getElementById('mobilePayBtn');
+            const payBtnText = document.getElementById('payBtnText');
+            const mobilePayBtnText = document.getElementById('mobilePayBtnText');
+
+            if (payBtn && payBtnText) {
+                payBtn.disabled = false;
+                payBtnText.textContent = `Pay ₹${currentAmount} securely`;
+            }
+
+            if (mobilePayBtn && mobilePayBtnText) {
+                mobilePayBtn.disabled = false;
+                mobilePayBtnText.textContent = `Pay ₹${currentAmount}`;
+            }
+        }
+
+        // Disable Pay Button
+        function disablePayButton() {
+            const payBtn = document.getElementById('payBtn');
+            const mobilePayBtn = document.getElementById('mobilePayBtn');
+            const payBtnText = document.getElementById('payBtnText');
+            const mobilePayBtnText = document.getElementById('mobilePayBtnText');
+
+            if (payBtn && payBtnText) {
+                payBtn.disabled = true;
+                payBtnText.textContent = 'Processing Payment...';
+                payBtn.classList.add('loading');
+            }
+
+            if (mobilePayBtn && mobilePayBtnText) {
+                mobilePayBtn.disabled = true;
+                mobilePayBtnText.textContent = 'Processing Payment...';
+                mobilePayBtn.classList.add('loading');
+            }
+        }
+
+        // Reset Pay Button
+        function resetPayButton() {
+            const payBtn = document.getElementById('payBtn');
+            const mobilePayBtn = document.getElementById('mobilePayBtn');
+            const payBtnText = document.getElementById('payBtnText');
+            const mobilePayBtnText = document.getElementById('mobilePayBtnText');
+
+            if (payBtn && payBtnText) {
+                payBtn.classList.remove('loading');
+                payBtn.disabled = false;
+                payBtnText.textContent = `Pay ₹${currentAmount} securely`;
+            }
+
+            if (mobilePayBtn && mobilePayBtnText) {
+                mobilePayBtn.classList.remove('loading');
+                mobilePayBtn.disabled = false;
+                mobilePayBtnText.textContent = `Pay ₹${currentAmount}`;
+            }
+        }
+
+        // Process Payment
+        function processPayment() {
+            // Prevent multiple clicks
+            if (isProcessing) {
+                console.log('Payment already processing...');
+                return;
+            }
+
+            console.log('Processing payment...');
+            
+            // Check if payment method is selected
+            if (!selectedPaymentMethod) {
+                showError('Please select a payment method');
+                return;
+            }
+
+            isProcessing = true;
+            disablePayButton();
+
+            // Simulate payment processing
+            setTimeout(() => {
+                // 80% success rate for demo
+                const isSuccess = Math.random() > 0.2;
+                
+                if (isSuccess) {
+                    showSuccessScreen();
+                } else {
+                    handlePaymentFailure();
+                }
+                
+                isProcessing = false;
+            }, 2500); // 2.5 seconds processing time
+        }
+
+        // Show Success Screen
+        function showSuccessScreen() {
+            const successOverlay = document.getElementById('successOverlay');
+            if (successOverlay) {
+                successOverlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Reset button state
+            resetPayButton();
+            
+            console.log('✅ Payment successful!');
+        }
+
+        // Handle Payment Failure
+        function handlePaymentFailure() {
+            showError('Payment failed. Please try again.');
+            resetPayButton();
+            
+            console.log('❌ Payment failed');
+        }
+
+        // Show Error Message
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            if (errorMessage && errorText) {
+                errorText.textContent = message;
+                errorMessage.classList.add('show');
+                
+                // Auto hide after 5 seconds
+                setTimeout(() => {
+                    hideError();
+                }, 5000);
+            }
+        }
+
+        // Hide Error Message
+        function hideError() {
+            const errorMessage = document.getElementById('errorMessage');
+            if (errorMessage) {
+                errorMessage.classList.remove('show');
+            }
+        }
+
+        // Retry Payment
+        function retryPayment() {
+            hideError();
+            resetPayButton();
+            isProcessing = false;
+        }
+
+        // Download Ticket
+        function downloadTicket() {
+            // Simulate ticket download
+            const link = document.createElement('a');
+            link.href = '#'; // Replace with actual ticket URL
+            link.download = `ticket_${Date.now()}.pdf`;
+            link.click();
+            
+            console.log('🎫 Downloading ticket...');
+        }
+
+        // Go to Home
+        function goToHome() {
+            window.location.href = '/index.html';
+        }
+
+        // Add Ripple Effects
+        function addRippleEffects() {
+            document.querySelectorAll('.primary-cta, .success-btn, .retry-btn, .payment-method').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s ease-out';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        }
+
+        // Add Hover Effects
+        function addHoverEffects() {
+            // Add hover effects to cards
+            document.querySelectorAll('.booking-summary, .payment-section, .price-breakdown').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function(e) {
+            // Press Enter to confirm payment
+            if (e.key === 'Enter') {
+                const payBtn = document.querySelector('.primary-cta:not(:disabled)');
+                if (payBtn && !payBtn.classList.contains('loading')) {
+                    processPayment();
+                }
+            }
+            
+            // Press Escape to close overlays
+            if (e.key === 'Escape') {
+                const successOverlay = document.getElementById('successOverlay');
+                const errorMessage = document.getElementById('errorMessage');
+                
+                if (successOverlay && successOverlay.classList.contains('show')) {
+                    successOverlay.classList.remove('show');
+                    document.body.style.overflow = '';
+                }
+                
+                if (errorMessage && errorMessage.classList.contains('show')) {
+                    hideError();
+                }
+            }
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        console.log('💳 Working Payment System Initialized Successfully!');
+    </script>
+</body>
+</html>

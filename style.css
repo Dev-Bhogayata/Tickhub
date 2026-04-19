@@ -220,7 +220,7 @@ body.dark-mode {
 }
 
 .slider {
-    margin-top: 20px;
+    
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -711,7 +711,7 @@ body.dark-mode {
         color: #000;
         opacity: 0.9;
         padding-left: 147px;
-        padding-top: 200px;
+        padding-top: 10px;
         text-transform: capitalize;
         font-size: 22px;
         font-weight: 600;

@@ -151,21 +151,62 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Get ticket details from localStorage
             const ticketDetails = JSON.parse(localStorage.getItem('ticketDetails')) || {};
+            const bookingDetails = JSON.parse(localStorage.getItem('bookingDetails')) || {};
             
-            // Display ticket details
-            document.getElementById('ticketNumber').textContent = `Ticket #: ${ticketDetails.ticketNumber || ''}`;
-            document.getElementById('movieName').textContent = ticketDetails.movieName || '';
-            document.getElementById('theaterName').textContent = ticketDetails.theaterName || '';
-            document.getElementById('showDate').textContent = ticketDetails.showDate || '';
-            document.getElementById('showTime').textContent = ticketDetails.showTime || '';
-            document.getElementById('seats').textContent = ticketDetails.seats?.join(', ') || '';
-            document.getElementById('amount').textContent = `₹${ticketDetails.totalAmount || '0'}`;
-            document.getElementById('paymentStatus').textContent = ticketDetails.paymentStatus || 'SKIPPED';
-            document.getElementById('bookingDate').textContent = ticketDetails.bookingDate || new Date().toLocaleString();
+            // Merge bookingDetails into ticketDetails for complete information
+            const details = { ...bookingDetails, ...ticketDetails };
+            
+            // Display ticket details with proper fallbacks
+            document.getElementById('ticketNumber').textContent = `Ticket #: ${details.ticketNumber || 'TH-' + Date.now()}`;
+            document.getElementById('movieName').textContent = details.movieName || details.movie || 'Not specified';
+            document.getElementById('theaterName').textContent = details.theaterName || details.theater || 'Not specified';
+            document.getElementById('showDate').textContent = details.showDate || details.date || 'Not specified';
+            document.getElementById('showTime').textContent = details.showTime || details.time || 'Not specified';
 
-            // Auto-download ticket if it's from skip payment
-            if (ticketDetails.paymentStatus === 'SKIPPED') {
+            // Handle seats and amount display
+            let seats = '';
+            let amount = '0';
+
+            if (details.seatDetails) {
+                // Use seatDetails if available (from ticketDetails)
+                const seatsByRow = details.seatDetails.seatsByRow || {};
+                seats = Object.entries(seatsByRow)
+                    .map(([row, rowSeats]) => `Row ${row}: ${rowSeats.join(', ')}`)
+                    .join(' | ');
+                amount = details.seatDetails.totalAmount || '0';
+            } else if (details.selectedSeats) {
+                // Group seats by row
+                const seatsByRow = details.selectedSeats.reduce((acc, seat) => {
+                    const row = seat.match(/[A-Z]/)?.[0] || 'X';
+                    if (!acc[row]) acc[row] = [];
+                    acc[row].push(seat);
+                    return acc;
+                }, {});
+                
+                seats = Object.entries(seatsByRow)
+                    .map(([row, rowSeats]) => `Row ${row}: ${rowSeats.join(', ')}`)
+                    .join(' | ');
+                amount = details.totalAmount || '0';
+            }
+
+            document.getElementById('seats').textContent = seats || details.selectedSeats.join(', ');
+            document.getElementById('amount').textContent = '₹' + amount;
+
+            // Set payment status and booking date
+            document.getElementById('paymentStatus').textContent = details.paymentStatus || 'SKIPPED';
+            document.getElementById('bookingDate').textContent = details.bookingDate || new Date().toLocaleString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+
+            // Auto-download ticket if payment was skipped
+            if (details.paymentStatus === 'SKIPPED') {
                 downloadTicketAsPDF();
             }
         });

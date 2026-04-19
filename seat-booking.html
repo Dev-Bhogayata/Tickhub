@@ -134,34 +134,24 @@
 <body>
     <div class="container">
         <div class="movie-info">
-            <h1 id="movieTitle">Pushpa-2</h1>
+            <h1 id="movieTitle">Movie Title</h1>
             <div class="booking-details">
-                <p><span id="theaterName">Shaan Cinema Anand</span> • <span id="showDate">Fri 14 FEB</span> • <span id="showTime">05:00 PM</span></p>
+                <p><span id="theaterName">Theater Name</span> • <span id="showDate">Date</span> • <span id="showTime">Time</span></p>
             </div>
         </div>
 
-        <div class="date-selection" role="group" aria-label="Select date">
-            <button class="date-btn selected" data-date="Fri 14 FEB" aria-pressed="true">Fri 14 FEB</button>
-            <button class="date-btn" data-date="Sat 15 FEB">Sat 15 FEB</button>
-            <button class="date-btn" data-date="Sun 16 FEB">Sun 16 FEB</button>
-            <button class="date-btn" data-date="Mon 17 FEB">Mon 17 FEB</button>
-            <button class="date-btn" data-date="Tue 18 FEB">Tue 18 FEB</button>
-            <button class="date-btn" data-date="Wed 19 FEB">Wed 19 FEB</button>
-            <button class="date-btn" data-date="Thu 20 FEB">Thu 20 FEB</button>
-        </div>
-
-        <div class="showcase" role="group" aria-label="Seat types">
+        <div class="showcase">
             <div class="seat-type">
                 <div class="seat-type-indicator" style="background-color: #4b6584;"></div>
-                <span>Executive (₹2)</span>
+                <span>Premium (₹200)</span>
             </div>
             <div class="seat-type">
                 <div class="seat-type-indicator" style="background-color: #8e44ad;"></div>
-                <span>Normal (₹1)</span>
+                <span>Executive (₹150)</span>
             </div>
             <div class="seat-type">
                 <div class="seat-type-indicator" style="background-color: #27ae60;"></div>
-                <span>Selected</span>
+                <span>Normal (₹100)</span>
             </div>
             <div class="seat-type">
                 <div class="seat-type-indicator" style="background-color: #95a5a6;"></div>
@@ -169,85 +159,37 @@
             </div>
         </div>
 
-        <div class="screen-container">
-            <div class="screen" role="img" aria-label="Movie screen"></div>
-            <p class="screen-text">Screen</p>
-        </div>
+        <div class="screen">Screen</div>
 
-        <div class="seating-layout" role="group" aria-label="Seating layout">
-            <!-- Premium Section -->
-            <div class="section" aria-labelledby="premium-section">
-                <p class="section-label" id="premium-section">Premium</p>
-                <div class="row">
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P1">P1</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P2">P2</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P3">P3</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P4">P4</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P5">P5</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P6">P6</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P7">P7</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P8">P8</div>
-                </div>
-                <div class="row">
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P9">P9</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P10">P10</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P11">P11</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P12">P12</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P13">P13</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P14">P14</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P15">P15</div>
-                    <div class="seat premium" role="button" tabindex="0" data-price="3" aria-label="Premium seat P16">P16</div>
-                </div>
+        <div class="seat-container">
+            <!-- Premium Seats -->
+            <div class="row">
+                <div class="seat premium" data-price="200">P1</div>
+                <div class="seat premium" data-price="200">P2</div>
+                <div class="seat premium" data-price="200">P3</div>
+                <div class="seat premium" data-price="200">P4</div>
+                <div class="seat premium" data-price="200">P5</div>
+                <div class="seat premium" data-price="200">P6</div>
             </div>
 
-            <!-- Executive Section -->
-            <div class="section" aria-labelledby="executive-section">
-                <p class="section-label" id="executive-section">Executive</p>
-                <div class="row">
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E1">E1</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E2">E2</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E3">E3</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E4">E4</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E5">E5</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E6">E6</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E7">E7</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E8">E8</div>
-                </div>
-                <div class="row">
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E9">E9</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E10">E10</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E11">E11</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E12">E12</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E13">E13</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E14">E14</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E15">E15</div>
-                    <div class="seat executive" role="button" tabindex="0" data-price="2" aria-label="Executive seat E16">E16</div>
-                </div>
+            <!-- Executive Seats -->
+            <div class="row">
+                <div class="seat executive" data-price="150">E1</div>
+                <div class="seat executive" data-price="150">E2</div>
+                <div class="seat executive" data-price="150">E3</div>
+                <div class="seat executive" data-price="150">E4</div>
+                <div class="seat executive" data-price="150">E5</div>
+                <div class="seat executive" data-price="150">E6</div>
             </div>
 
-            <!-- Normal Section -->
-            <div class="section" aria-labelledby="normal-section">
-                <p class="section-label" id="normal-section">NORMAL</p>
-                <div class="row">
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N1">N1</div>
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N2">N2</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N3">N3</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N4">N4</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N5">N5</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N6">N6</div>
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N7">N7</div>
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N8">N8</div>
-                </div>
-                <div class="row">
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N9">N9</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N10">N10</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N11">N11</div>
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N12">N12</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N13">N13</div>
-                    <div class="seat normal occupied" role="button" tabindex="0" data-price="1" aria-label="Normal seat N14">N14</div>
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N15">N15</div>
-                    <div class="seat normal" role="button" tabindex="0" data-price="1" aria-label="Normal seat N16">N16</div>
-                </div>
+            <!-- Normal Seats -->
+            <div class="row">
+                <div class="seat normal" data-price="100">N1</div>
+                <div class="seat normal" data-price="100">N2</div>
+                <div class="seat normal" data-price="100">N3</div>
+                <div class="seat normal" data-price="100">N4</div>
+                <div class="seat normal" data-price="100">N5</div>
+                <div class="seat normal" data-price="100">N6</div>
             </div>
         </div>
 
@@ -278,37 +220,16 @@
             localStorage.removeItem('totalAmount');
 
             // Get movie details from localStorage
-            const movieTitle = localStorage.getItem('selectedMovie') || 'Pushpa-2';
-            const theaterName = localStorage.getItem('selectedTheater') || 'Shaan Cinema Anand';
-            const showDate = localStorage.getItem('selectedDate') || 'Fri 14 FEB';
-            const showTime = localStorage.getItem('selectedTime') || '05:00 PM';
+            const movieTitle = localStorage.getItem('selectedMovie') || 'Movie Title';
+            const theaterName = localStorage.getItem('selectedTheater') || 'Theater Name';
+            const showDate = localStorage.getItem('selectedDate') || 'Date';
+            const showTime = localStorage.getItem('selectedTime') || 'Time';
 
             // Update the page with movie details
             document.getElementById('movieTitle').textContent = movieTitle;
             document.getElementById('theaterName').textContent = theaterName;
             document.getElementById('showDate').textContent = showDate;
             document.getElementById('showTime').textContent = showTime;
-
-            // Date selection functionality with keyboard support
-            const dateButtons = document.querySelectorAll('.date-btn');
-            dateButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    dateButtons.forEach(btn => {
-                        btn.classList.remove('selected');
-                        btn.setAttribute('aria-pressed', 'false');
-                    });
-                    this.classList.add('selected');
-                    this.setAttribute('aria-pressed', 'true');
-                    document.getElementById('showDate').textContent = this.dataset.date;
-                });
-
-                button.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        this.click();
-                    }
-                });
-            });
 
             const seats = document.querySelectorAll('.seat');
             const selectedSeatsElement = document.getElementById('selectedSeatsDisplay');
@@ -352,14 +273,6 @@
 
                         // Update display
                         updateBookingSummary();
-                    }
-                });
-
-                // Add keyboard support
-                seat.addEventListener('keydown', function(e) {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        this.click();
                     }
                 });
             });
